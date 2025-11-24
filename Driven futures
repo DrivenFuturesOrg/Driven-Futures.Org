@@ -1,0 +1,1036 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Driven Futures Foundation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Driven Futures Foundation empowers youth through automotive training, media education, and mentorship."
+  />
+
+  <!-- Google Font (optional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --primary: #0b4d88;
+      --primary-dark: #06345d;
+      --accent: #01b0d3;
+      --bg: #f5f7fb;
+      --text: #1b1f23;
+      --light-text: #6b7280;
+      --card-bg: #ffffff;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 247, 251, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #01b0d3, #0b4d88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.85rem;
+    }
+
+    .brand-text strong {
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      transition: width 0.2s ease-out;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
+        background 0.12s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--primary-dark);
+    }
+
+    .btn-outline:hover {
+      background: #ffffff;
+    }
+
+    /* Mobile nav button */
+
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 3.5rem 0 2.75rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 2.7rem);
+      line-height: 1.12;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--accent), var(--primary-dark));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      color: var(--light-text);
+      max-width: 32rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--light-text);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.05);
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #01b0d3 0, #0b4d88 50%, #020617 100%);
+      border-radius: 22px;
+      min-height: 260px;
+      padding: 1.8rem 1.6rem;
+      color: #e5e7eb;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.18), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-card p {
+      font-size: 0.85rem;
+      color: #cbd5f5;
+      max-width: 19rem;
+    }
+
+    .hero-tag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+      font-size: 0.75rem;
+    }
+
+    .hero-tag {
+      border-radius: 12px;
+      padding: 0.55rem 0.65rem;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-tag strong {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 1.1rem;
+      left: 1.6rem;
+      right: 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #cbd5f5;
+    }
+
+    .hero-stats span strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+    /* Sections */
+
+    section {
+      padding: 2.75rem 0;
+    }
+
+    section:nth-of-type(even) {
+      background: #ffffff;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.3rem;
+      color: var(--primary-dark);
+    }
+
+    .section-header p {
+      font-size: 0.9rem;
+      color: var(--light-text);
+      max-width: 34rem;
+      margin: 0 auto;
+    }
+
+    .pill-label {
+      display: inline-flex;
+      padding: 0.15rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.6rem;
+      color: var(--light-text);
+      background: rgba(248, 250, 252, 0.7);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.35rem;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--light-text);
+      margin-bottom: 0.6rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .card ul li {
+      margin-bottom: 0.3rem;
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .card ul li::before {
+      content: "•";
+      color: var(--accent);
+      margin-top: 0.1rem;
+    }
+
+    /* Split layout */
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+    }
+
+    .badge {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .impact-item {
+      text-align: center;
+      padding: 0.9rem 0.75rem;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+      font-size: 0.8rem;
+    }
+
+    .impact-item strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.1rem;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--light-text);
+      margin-bottom: 0.1rem;
+      display: block;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      padding: 0.55rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f9fafb;
+      transition: border 0.12s ease-out, box-shadow 0.12s ease-out,
+        background 0.12s ease-out;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(1, 176, 211, 0.25);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.3rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+      font-size: 0.85rem;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 0.7rem;
+      color: var(--primary-dark);
+    }
+
+    .contact-card p {
+      color: var(--light-text);
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-card dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.25rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-card dt {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .contact-card dd {
+      font-size: 0.8rem;
+      color: var(--light-text);
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .social-tag {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 1.8rem 0 1.3rem;
+      font-size: 0.75rem;
+      color: var(--light-text);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .split,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2.7rem;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      nav ul {
+        position: absolute;
+        right: 1.25rem;
+        top: 3.1rem;
+        flex-direction: column;
+        gap: 0.9rem;
+        background: rgba(248, 250, 252, 0.98);
+        padding: 0.85rem 1.1rem;
+        border-radius: 14px;
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        display: none;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .grid-3,
+      .impact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="nav-left">
+          <!-- Replace this with your actual logo image if you want -->
+          <!-- <img src="logo.png" alt="Driven Futures Foundation logo" /> -->
+          <div class="logo-mark">DF</div>
+          <div class="brand-text">
+            <strong>DRIVEN FUTURES</strong>
+            <span>Foundation</span>
+          </div>
+        </div>
+
+        <nav>
+          <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">
+            ☰
+          </button>
+          <ul id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#get-involved">Get Involved</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a href="#get-involved" class="btn btn-outline">Volunteer</a>
+          <a href="#donate" class="btn btn-primary">Donate</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow">Youth • Cars • Media • Mentorship</div>
+        <h1>
+          Driving the next generation
+          <span>toward real futures.</span>
+        </h1>
+        <p>
+          Driven Futures Foundation empowers youth and young adults through
+          hands-on automotive training, media production, and mentorship.
+          We use car culture and creativity to steer young people away from
+          violence and toward purpose, opportunity, and career-ready skills.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#donate" class="btn btn-primary">Support the Mission</a>
+          <a href="#programs" class="btn btn-outline">Explore Programs</a>
+        </div>
+
+        <div class="hero-meta">
+          <span class="pill">Nonprofit • 501(c)(3) pending</span>
+          <span>Founded by community leaders &amp; creators</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Driven Futures highlight">
+        <h2>Driven Futures Snapshot</h2>
+        <p>
+          A community-built nonprofit where youth learn to build cars, tell
+          stories, and build lives they’re proud of.
+        </p>
+
+        <div class="hero-tag-grid">
+          <div class="hero-tag">
+            <strong>Automotive Academy</strong>
+            <span>Hands-on skills in tools, engines, and safety.</span>
+          </div>
+          <div class="hero-tag">
+            <strong>Media Lab</strong>
+            <span>Film, edit, and create content with purpose.</span>
+          </div>
+          <div class="hero-tag">
+            <strong>Mentorship</strong>
+            <span>Real guidance, life skills, and support.</span>
+          </div>
+          <div class="hero-tag">
+            <strong>Striker Patrol Build</strong>
+            <span>Our flagship youth-led Charger project.</span>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <span>
+            <strong>3</strong>
+            Founding directors
+          </span>
+          <span>
+            <strong>Youth-first</strong>
+            Every program
+          </span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Programs -->
+  <section id="programs">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-label">Programs</div>
+        <h2>What Driven Futures Does</h2>
+        <p>
+          Our programs combine automotive skills, media education, and
+          mentorship into a powerful pathway for youth and young adults.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Automotive Academy</h3>
+          <p>
+            A hands-on workshop where youth learn how to work on real cars
+            in a safe, structured environment.
+          </p>
+          <ul>
+            <li>Tool &amp; shop safety fundamentals</li>
+            <li>Basic maintenance, engines, and bolt-ons</li>
+            <li>Performance and customization projects</li>
+            <li>Exposure to careers in the auto industry</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Media Lab</h3>
+          <p>
+            Youth document builds, tell their stories, and learn how to turn
+            content creation into opportunity.
+          </p>
+          <ul>
+            <li>Camera basics &amp; filming techniques</li>
+            <li>Editing for YouTube &amp; short-form platforms</li>
+            <li>Branding, storytelling, and audience building</li>
+            <li>Intro to monetization and digital entrepreneurship</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Mentorship &amp; Life Skills</h3>
+          <p>
+            Real conversations, real guidance, and real tools to help youth
+            navigate life beyond the shop.
+          </p>
+          <ul>
+            <li>Violence prevention &amp; conflict resolution</li>
+            <li>Financial literacy and money basics</li>
+            <li>Entrepreneurship mindset &amp; leadership</li>
+            <li>Supportive community and role models</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section id="impact">
+    <div class="container split">
+      <div>
+        <div class="pill-label">Impact</div>
+        <h2>Building confident, skilled, and supported youth.</h2>
+        <p>
+          Driven Futures exists for young people who are often overlooked,
+          underestimated, or written off. By turning car culture and content
+          creation into a classroom, we open doors to careers, confidence,
+          and community.
+        </p>
+
+        <div class="badge-row">
+          <span class="badge">Youth-centered</span>
+          <span class="badge">Violence prevention</span>
+          <span class="badge">Hands-on trades</span>
+          <span class="badge">Media &amp; storytelling</span>
+          <span class="badge">Nationwide partnerships</span>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-item">
+            <strong>500+</strong>
+            Youth to be reached in our first years of programming.
+          </div>
+          <div class="impact-item">
+            <strong>200+ hrs</strong>
+            Of automotive and media training content planned.
+          </div>
+          <div class="impact-item">
+            <strong>Nationwide</strong>
+            Built to grow from one city to many.
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3>The Striker Patrol Build</h3>
+        <p>
+          Our flagship Charger project is more than a car. It’s a mobile
+          classroom and symbol of what’s possible when youth have tools,
+          support, and space to create.
+        </p>
+        <ul>
+          <li>Used for live workshops and demonstrations</li>
+          <li>Featured in build series and educational media</li>
+          <li>Vehicle for events, meets, and pop-up programming</li>
+          <li>Visual anchor for sponsors and partners</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Get Involved / Donate -->
+  <section id="get-involved">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-label">Get Involved</div>
+        <h2>Help Drive the Mission Forward</h2>
+        <p>
+          Whether you’re an individual, a shop, or a national brand, there’s
+          a lane for you in Driven Futures.
+        </p>
+      </div>
+
+      <div class="split">
+        <div>
+          <article class="card">
+            <h3>Volunteer &amp; Mentor</h3>
+            <p>
+              Share your time, skills, or story. We welcome mechanics,
+              content creators, entrepreneurs, and community leaders who want
+              to pour into the next generation.
+            </p>
+            <ul>
+              <li>Workshop support &amp; event staffing</li>
+              <li>Guest speaking &amp; skills demos</li>
+              <li>One-on-one and group mentoring</li>
+              <li>Behind-the-scenes planning &amp; logistics</li>
+            </ul>
+          </article>
+        </div>
+
+        <div id="donate">
+          <article class="card">
+            <h3>Donate or Sponsor</h3>
+            <p>
+              Your support keeps tools in hands, cameras rolling, and doors
+              open. All contributions go directly toward youth programming,
+              equipment, and safe spaces.
+            </p>
+            <ul>
+              <li>One-time or monthly donations</li>
+              <li>Sponsor a student, workshop, or full program</li>
+              <li>In-kind donations: tools, parts, equipment, gear</li>
+              <li>Corporate sponsorships and brand collaborations</li>
+            </ul>
+            <p style="margin-top:0.6rem; font-size:0.8rem; color:var(--light-text);">
+              <em>Online donation portal coming soon. For now, contact the team
+              using the form below to partner or give.</em>
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-label">Contact</div>
+        <h2>Let’s Build Something for the Next Generation</h2>
+        <p>
+          Reach out to ask questions, partner, bring programs to your city, or
+          support Driven Futures.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <form>
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="How can we help?" />
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Share your idea, question, or partnership opportunity."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <aside class="contact-card">
+          <h3>Driven Futures Foundation</h3>
+          <p>
+            Founded by community leaders who believe in the power of cars,
+            creativity, and mentorship to change lives.
+          </p>
+
+          <dl>
+            <dt>President</dt>
+            <dd>Jacob Sims</dd>
+
+            <dt>Vice President</dt>
+            <dd>Cerrone Crowder</dd>
+
+            <dt>Treasurer</dt>
+            <dd>Simone Wood</dd>
+          </dl>
+
+          <dl style="margin-top:0.8rem;">
+            <dt>Email</dt>
+            <dd>info@drivenfutures.org <!-- change to your real email --></dd>
+
+            <dt>Phone</dt>
+            <dd>(000) 000-0000 <!-- optional --></dd>
+          </dl>
+
+          <div class="social-row">
+            <span class="social-tag">Instagram: @drivenfutures</span>
+            <span class="social-tag">YouTube: Driven Futures</span>
+            <span class="social-tag">TikTok: @drivenfutures</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span>
+        © <span id="year"></span> Driven Futures Foundation. All rights reserved.
+      </span>
+      <div class="footer-links">
+        <a href="#home">Back to top</a>
+        <a href="#programs">Programs</a>
+        <a href="#get-involved">Get Involved</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    function toggleMenu() {
+      const nav = document.getElementById("nav-links");
+      nav.classList.toggle("open");
+    }
+
+    // Close nav when clicking a link (mobile)
+    document.querySelectorAll("#nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        const nav = document.getElementById("nav-links");
+        nav.classList.remove("open");
+      });
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href").slice(1);
+        if (!targetId) return;
+        const target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({
+            top: target.offsetTop - 70,
+            behavior: "smooth",
+          });
+        }
+      });
+    });
+
+    // Year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
